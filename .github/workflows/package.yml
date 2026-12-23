@@ -249,6 +249,10 @@ jobs:
           key: ${{ steps.seed-key.outputs.key }}-${{ inputs.os }}-${{ steps.refs.outputs.effective_page }}
 
       - name: prepare preserved Data seed
+        - name: seed from SSD
+  run: |
+    mkdir -p "${{ steps.refs.outputs.work_dir }}/runtime"
+    cp /Volumes/ChoroPad-UniXNU/ci-data-seed.dbr "${{ steps.refs.outputs.work_dir }}/runtime/data.dbr"
         if: steps.refs.outputs.uses_seed == 'true'
         env:
           INIT_DATA: ${{ inputs.init_data }}

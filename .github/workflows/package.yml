@@ -257,6 +257,8 @@ jobs:
           sed -i '' "s|mount = work / 'os-mount'|mount = Path('/tmp/unixnu-os-mount')|" UniXNU/scripts/build-boot-runtime.py
           sed -i '' "s|mount.mkdir()|mount.mkdir(exist_ok=True)|" UniXNU/scripts/build-boot-runtime.py
           grep -n "unixnu-os-mount" UniXNU/scripts/build-boot-runtime.py
+          sed -i '' "s/> 45:/> 600:/" device/scripts/download-sheng-firmware.py
+          grep -n "> 600:" device/scripts/download-sheng-firmware.py
       - name: prepare preserved Data seed
         if: steps.refs.outputs.uses_seed == 'true'
         env:
